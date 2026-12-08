@@ -49,7 +49,7 @@ export default function HomePage() {
 
       <section className="creator-banner page-shell">
         <div className="creator-symbol">✳</div>
-        <div><span className="section-kicker">GOT AN IDEA?</span><h2>Don't just play worlds.<br /><span>Create one.</span></h2><p>ROBgame Studio is on the way. Start imagining what you'll build.</p></div>
+        <div><span className="section-kicker">GOT AN IDEA?</span><h2>Don&apos;t just play worlds.<br /><span>Create one.</span></h2><p>ROBgame Studio is on the way. Start imagining what you&apos;ll build.</p></div>
         <Link href="/create" className="button button-primary button-large">Meet the studio <span>↗</span></Link>
         <div className="banner-decoration">RG</div>
       </section>
