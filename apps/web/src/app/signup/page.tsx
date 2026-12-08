@@ -1,5 +1,12 @@
 import Link from "next/link";
 
 export default function SignupPage() {
-  return <main className="page-shell placeholder-page auth-placeholder"><span className="section-kicker">JOIN THE UNIVERSE</span><h1>Make room for <span>adventure.</span></h1><p>Registration will be enabled after the ROBgame Supabase project is connected. No account data is collected in this preview.</p><Link href="/login" className="text-link">Already have an account? Log in ↗</Link></main>;
+  return (
+    <main className="page-shell placeholder-page auth-placeholder">
+      <span className="section-kicker">OPEN TO EVERYONE</span>
+      <h1>Jump into <span>ROBgame.</span></h1>
+      <p>No registration is needed for this static version. Open the discovery page and browse the worlds available in this preview.</p>
+      <Link href="/discover" className="button button-primary button-large">Discover games ↗</Link>
+    </main>
+  );
 }
