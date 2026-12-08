@@ -1,12 +1,14 @@
-import Link from "next/link";
+import { MiniWorldBuilder } from "@/components/mini-world-builder";
 
 export default function CreatePage() {
   return (
-    <main className="page-shell placeholder-page">
-      <span className="section-kicker">ROBgame STUDIO</span>
-      <h1>Your ideas.<br /><span>Your universe.</span></h1>
-      <p>The creator studio is part of the next development phase. We are laying the foundations for a block-based world builder.</p>
-      <Link href="/discover" className="button button-primary button-large">Explore preview games <span>↗</span></Link>
+    <main className="page-shell studio-page">
+      <div className="studio-intro">
+        <span className="section-kicker">ROBgame STUDIO · BROWSER EDITION</span>
+        <h1>Your ideas.<br /><span>Your universe.</span></h1>
+        <p>Start building a tiny block world. Pick colors, place blocks, and experiment right here — no account, download, database, or server needed.</p>
+      </div>
+      <MiniWorldBuilder />
     </main>
   );
 }
