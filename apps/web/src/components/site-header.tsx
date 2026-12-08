@@ -22,8 +22,8 @@ export function SiteHeader() {
           <Link href="/create" onClick={() => setMenuOpen(false)}>Create</Link>
         </nav>
         <div className="nav-actions">
-          <Link className="button button-quiet" href="/login">Log in</Link>
-          <Link className="button button-primary nav-signup" href="/signup">Sign up <span>↗</span></Link>
+          <Link className="button button-quiet" href="/login">Guest mode</Link>
+          <Link className="button button-primary nav-signup" href="/discover">Explore <span>↗</span></Link>
         </div>
       </div>
     </header>
