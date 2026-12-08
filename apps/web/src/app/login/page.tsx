@@ -1,5 +1,12 @@
 import Link from "next/link";
 
 export default function LoginPage() {
-  return <main className="page-shell placeholder-page auth-placeholder"><span className="section-kicker">WELCOME BACK</span><h1>Log in to <span>ROBgame.</span></h1><p>Account access is coming in the next setup step. Supabase project credentials are required before sign-in can be enabled.</p><Link href="/signup" className="text-link">Need an account? Sign up ↗</Link></main>;
+  return (
+    <main className="page-shell placeholder-page auth-placeholder">
+      <span className="section-kicker">GUEST EXPERIENCE</span>
+      <h1>Welcome to <span>ROBgame.</span></h1>
+      <p>ROBgame is currently a public, account-free experience. You can explore the game catalog without signing in. No account information is collected.</p>
+      <Link href="/discover" className="button button-primary button-large">Explore games ↗</Link>
+    </main>
+  );
 }
