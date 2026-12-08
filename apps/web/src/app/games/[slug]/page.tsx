@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { GamePlayer } from "@/components/game-player";
 import { games } from "@/lib/games";
 
 export function generateStaticParams() {
@@ -11,17 +12,23 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
   const game = games.find((item) => item.slug === slug);
   if (!game) notFound();
 
+  const playable = game.status === "preview" && (game.slug === "neon-obby" || game.slug === "block-racers");
+
   return (
     <main className="page-shell game-detail-page">
       <Link href="/discover" className="back-link">← Back to discover</Link>
       <div className={`detail-art art-${game.accent}`}><span className="detail-glyph">{game.icon}</span><span className="art-label">ROB<span>GAME</span> ORIGINAL</span></div>
       <div className="detail-copy">
-        <span className="section-kicker">{game.category.toUpperCase()} · EARLY PREVIEW</span>
+        <span className="section-kicker">{game.category.toUpperCase()} · {playable ? "PLAYABLE BROWSER GAME" : "EARLY PREVIEW"}</span>
         <h1>{game.title}</h1>
         <p>{game.description}</p>
-        <div className="detail-meta"><span>Created by <b>{game.creator}</b></span><span className="status">{game.status === "preview" ? "Preview build" : "Coming soon"}</span></div>
-        <div className="detail-actions"><button className="button button-primary button-large" disabled>{game.status === "preview" ? "Playable build coming soon" : "Coming soon"}</button><span className="muted-copy">Game sessions are not available in this preview yet.</span></div>
+        <div className="detail-meta"><span>Created by <b>{game.creator}</b></span><span className="status">{playable ? "Playable now" : "Coming soon"}</span></div>
       </div>
+      {playable ? (
+        <GamePlayer slug={game.slug} title={game.title} />
+      ) : (
+        <div className="game-coming-soon"><span className="section-kicker">IN DEVELOPMENT</span><h2>This game is coming soon.</h2><p>This preview entry is not playable yet. Try Neon Obby or Block Racers for now.</p><Link href="/discover" className="button button-primary">Browse playable games</Link></div>
+      )}
     </main>
   );
 }
