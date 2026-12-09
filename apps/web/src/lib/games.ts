@@ -14,6 +14,17 @@ export type Game = {
 
 export const games: Game[] = [
   {
+    slug: "steal-an-egg",
+    title: "Steal an Egg",
+    description: "Explore a 3D block-built arena, collect eggs, and face a giant guardian.",
+    category: "Adventure",
+    creator: "ROBgame Team",
+    accent: "blue",
+    icon: "🥚",
+    featured: true,
+    status: "preview",
+  },
+  {
     slug: "neon-obby",
     title: "Neon Obby",
     description: "Jump, dodge, and find your way through a glowing obstacle world.",
