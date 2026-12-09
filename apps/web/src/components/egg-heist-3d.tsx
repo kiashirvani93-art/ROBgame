@@ -51,7 +51,7 @@ export function EggHeist3D() {
   const [eggs,setEggs]=useState(0);
   const [status,setStatus]=useState("ready");
   const [hint,setHint]=useState("Collect eggs and get back to your base!");
-  const [tick,setTick]=useState(0);
+  const [tick,setTick]=useState(0);\n  const statusRef=useRef(status);\n  useEffect(()=>{statusRef.current=status;},[status]);
 
   useEffect(()=>{
     const el=canvas.current; if(!el) return;
@@ -121,7 +121,7 @@ export function EggHeist3D() {
     return()=>{cancelAnimationFrame(raf);window.removeEventListener("keydown",onDown);window.removeEventListener("keyup",onUp);window.removeEventListener("resize",resize);gl.deleteProgram(program);};
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);
-  const [unused]=useState(0); void unused; void tick;
+  void tick;
   return <section className="game-player">
     <div className="game-player-top"><div><span className="section-kicker">3D ROBGAME ORIGINAL</span><h2>Steal an Egg: 3D Heist</h2></div><div className="game-score">EGGS <b>{eggs}</b></div></div>
     <canvas ref={canvas} className="game-canvas" aria-label="3D egg heist game" />
